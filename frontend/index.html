@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17151f">
+  <title>Spin &amp; Dare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <p class="eyebrow">YOUR GROUP, YOUR RULES</p>
+        <h1>Spin <span>&amp;</span> Dare</h1>
+      </div>
+      <span class="live-pill"><i></i> LIVE ROOMS</span>
+    </header>
+
+    <section id="welcome" class="welcome card">
+      <div class="welcome-copy">
+        <p class="eyebrow">MAKE A LITTLE TROUBLE</p>
+        <h2>One spin.<br><span>One bold choice.</span></h2>
+        <p class="subcopy">Gather your friends, spin for the spotlight, and send in a dare. Keep it fun, kind, and safe for everyone.</p>
+      </div>
+
+      <label class="field backend-field">
+        <span>Game server URL</span>
+        <input id="server-url" type="url" placeholder="https://your-game.onrender.com" autocomplete="url">
+        <small>Your Render backend address. Saved on this device.</small>
+      </label>
+
+      <div class="entry-grid">
+        <form id="create-form" class="entry-card">
+          <div class="entry-icon" aria-hidden="true">✦</div>
+          <h3>Host a room</h3>
+          <p>Start a room and invite your people.</p>
+          <label class="field">
+            <span>Your name</span>
+            <input id="host-name" maxlength="24" required placeholder="e.g. Alex" autocomplete="nickname">
+          </label>
+          <button class="button button-primary" type="submit">Create room <span aria-hidden="true">→</span></button>
+        </form>
+
+        <form id="join-form" class="entry-card">
+          <div class="entry-icon entry-icon-alt" aria-hidden="true">↗</div>
+          <h3>Join your crew</h3>
+          <p>Enter the room code your host shared.</p>
+          <label class="field">
+            <span>Your name</span>
+            <input id="join-name" maxlength="24" required placeholder="e.g. Sam" autocomplete="nickname">
+          </label>
+          <label class="field">
+            <span>Room code</span>
+            <input id="room-code-input" maxlength="6" required placeholder="ABC123" autocomplete="off">
+          </label>
+          <button class="button button-secondary" type="submit">Join room <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <p id="welcome-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="game" class="game hidden">
+      <div class="game-top">
+        <div>
+          <p class="eyebrow">YOUR PRIVATE ROOM</p>
+          <h2>Room <span id="room-code-label" class="room-code"></span></h2>
+        </div>
+        <button id="copy-code" class="button button-quiet" type="button">Copy invite code</button>
+      </div>
+
+      <div class="game-grid">
+        <section class="card wheel-card">
+          <div class="wheel-wrap">
+            <div id="wheel" class="wheel" aria-hidden="true"><div class="wheel-center">SPIN</div></div>
+            <div class="wheel-pointer" aria-hidden="true"></div>
+          </div>
+          <p id="round-label" class="round-label">ROUND 1</p>
+          <h2 id="phase-title">Waiting for your crew</h2>
+          <p id="phase-copy" class="phase-copy">Share the room code, then get ready to spin.</p>
+          <div id="gandu-banner" class="gandu-banner hidden" role="status"></div>
+          <div id="phase-controls" class="phase-controls"></div>
+          <p id="game-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="card people-card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE LINEUP</p>
+              <h3>Players <span id="player-count" class="count-badge">0</span></h3>
+            </div>
+          </div>
+          <ul id="player-list" class="player-list"></ul>
+          <div class="dare-meter">
+            <span class="meter-icon" aria-hidden="true">✎</span>
+            <div>
+              <strong id="dare-count">0 dares in</strong>
+              <span>Suggestions stay private until the draw.</span>
+            </div>
+          </div>
+          <p class="safety-note">Good dares are fun for everyone. Anyone can sit out or leave at any time.</p>
+        </aside>
+      </div>
+      <button id="leave-room" class="leave-button" type="button">Leave room</button>
+    </section>
+    <footer>Made for friends. Play kindly.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
